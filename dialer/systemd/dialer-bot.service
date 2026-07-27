@@ -1,0 +1,18 @@
+[Unit]
+Description=Press-1 Batch Dialer - Telegram bot
+After=network-online.target asterisk.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/usr/local/bin/dialer
+ExecStart=/usr/bin/python3 /usr/local/bin/dialer/bot.py
+Restart=always
+RestartSec=5
+# Imposta i segreti qui oppure in un file EnvironmentFile separato (non nel git):
+# Environment=DIALER_BOT_TOKEN=...
+# Environment=DIALER_ADMINS=123456789
+# Environment=DIALER_PROVIDER=italys-endpoint
+
+[Install]
+WantedBy=multi-user.target

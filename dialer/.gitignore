@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+dialer.db
+dialer.db-wal
+dialer.db-shm
+# config con segreti reali: tieni solo sulla VPS
+# (rimuovi la riga sotto se vuoi versionare un config di esempio)

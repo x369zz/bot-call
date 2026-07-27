@@ -1,0 +1,16 @@
+[Unit]
+Description=Press-1 Batch Dialer - worker (origina le chiamate a lotti)
+After=network-online.target asterisk.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/usr/local/bin/dialer
+ExecStart=/usr/bin/python3 /usr/local/bin/dialer/dialer.py
+Restart=always
+RestartSec=5
+# Deve poter scrivere nello spool di Asterisk: gira come utente che ha accesso
+# a /var/spool/asterisk/outgoing (di solito root o asterisk).
+
+[Install]
+WantedBy=multi-user.target
